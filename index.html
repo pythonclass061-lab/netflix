@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Himalaya Wanderlust - Discover the majestic beauty of Nepal. Trekking, Culture, Wildlife & Adventure Tours">
+  <title>Himalaya Wanderlust | Travel Nepal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .heading-font { font-family: 'Playfair Display', sans-serif; }
+    .hero-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.5)), url('https://source.unsplash.com/1600x900/?everest');
+      background-size: cover;
+      background-position: center;
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <i class="fa-solid fa-mountain text-3xl text-amber-600"></i>
+        <h1 class="heading-font text-2xl font-bold">Himalaya Wanderlust</h1>
+      </div>
+      
+      <div class="hidden md:flex items-center gap-8 font-medium">
+        <a href="#home" class="hover:text-amber-600 transition-colors">Home</a>
+        <a href="#destinations" class="hover:text-amber-600 transition-colors">Destinations</a>
+        <a href="#experiences" class="hover:text-amber-600 transition-colors">Experiences</a>
+        <a href="#culture" class="hover:text-amber-600 transition-colors">Culture</a>
+        <a href="#about" class="hover:text-amber-600 transition-colors">About</a>
+        <a href="#contact" class="hover:text-amber-600 transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button onclick="toggleDarkMode()" class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800">
+          <i class="fa-solid fa-moon text-xl"></i>
+        </button>
+        <button onclick="document.getElementById('quote-form').scrollIntoView({ behavior: 'smooth' })"
+                class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-2.5 rounded-full font-medium transition-colors">
+          Plan Trip
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="home" class="hero-bg h-screen flex items-center text-white">
+    <div class="max-w-4xl mx-auto text-center px-6">
+      <h2 class="heading-font text-6xl md:text-7xl font-bold mb-6">Discover the Soul<br>of the Himalayas</h2>
+      <p class="text-xl mb-10 max-w-2xl mx-auto">From the towering peaks of Everest to the lush jungles of Chitwan, experience Nepal like never before.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="#destinations" class="bg-white text-stone-900 px-8 py-4 rounded-full font-semibold hover:bg-amber-100 transition-colors">
+          Explore Destinations
+        </a>
+        <a href="#quote-form" class="border-2 border-white hover:bg-white hover:text-stone-900 px-8 py-4 rounded-full font-semibold transition-colors">
+          Get a Custom Itinerary
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section id="destinations" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="text-center mb-12">
+        <h2 class="heading-font text-5xl font-bold mb-4">Magical Destinations</h2>
+        <p class="text-lg text-stone-600 max-w-2xl mx-auto">Handpicked experiences across Nepal's diverse landscapes</p>
+      </div>
+
+      <!-- Filters -->
+      <div class="flex flex-wrap gap-3 justify-center mb-10">
+        <button onclick="filterDestinations('all')" class="active-filter px-6 py-2 rounded-full border border-amber-600 text-amber-600 font-medium">All</button>
+        <button onclick="filterDestinations('mountain')" class="px-6 py-2 rounded-full border hover:bg-stone-100">Mountain</button>
+        <button onclick="filterDestinations('hill')" class="px-6 py-2 rounded-full border hover:bg-stone-100">Hill</button>
+        <button onclick="filterDestinations('terai')" class="px-6 py-2 rounded-full border hover:bg-stone-100">Terai</button>
+      </div>
+
+      <div id="destinations-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Cards populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Experiences -->
+  <section id="experiences" class="py-20 bg-stone-100">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="heading-font text-5xl font-bold text-center mb-12">Experiences Await</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white p-8 rounded-3xl shadow-sm card-hover">
+          <i class="fa-solid fa-person-hiking text-4xl text-amber-600 mb-4"></i>
+          <h3 class="text-2xl font-semibold mb-3">Trekking Adventures</h3>
+          <p class="text-stone-600">Everest Base Camp, Annapurna Circuit, Langtang & more</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm card-hover">
+          <i class="fa-solid fa-elephant text-4xl text-emerald-600 mb-4"></i>
+          <h3 class="text-2xl font-semibold mb-3">Wildlife Safari</h3>
+          <p class="text-stone-600">Jungle adventures in Chitwan & Bardia National Parks</p>
+        </div>
+        <div class="bg-white p-8 rounded-3xl shadow-sm card-hover">
+          <i class="fa-solid fa-parachute-box text-4xl text-sky-600 mb-4"></i>
+          <h3 class="text-2xl font-semibold mb-3">Paragliding & Adventure</h3>
+          <p class="text-stone-600">Soar above Pokhara with breathtaking Himalayan views</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Nepal -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="heading-font text-5xl font-bold mb-12">Why Travel to Nepal?</h2>
+      <div class="grid md:grid-cols-4 gap-8">
+        <div><i class="fa-solid fa-mountain text-5xl text-amber-600 mb-4"></i><p class="font-medium">World's Highest Mountains</p></div>
+        <div><i class="fa-solid fa-landmark text-5xl text-orange-600 mb-4"></i><p class="font-medium">Rich Ancient Culture</p></div>
+        <div><i class="fa-solid fa-paw text-5xl text-emerald-600 mb-4"></i><p class="font-medium">Diverse Wildlife</p></div>
+        <div><i class="fa-solid fa-hands-praying text-5xl text-violet-600 mb-4"></i><p class="font-medium">Spiritual Heartland</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get a Quote -->
+  <section id="quote-form" class="py-20 bg-stone-900 text-white">
+    <div class="max-w-2xl mx-auto px-6">
+      <h2 class="heading-font text-4xl font-bold text-center mb-10">Plan Your Dream Trip</h2>
+      <form class="space-y-6">
+        <div class="grid md:grid-cols-2 gap-6">
+          <input type="text" placeholder="Your Name" class="bg-stone-800 border border-stone-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+          <input type="email" placeholder="Email Address" class="bg-stone-800 border border-stone-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        </div>
+        <input type="text" placeholder="Preferred Destination" class="w-full bg-stone-800 border border-stone-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500">
+        <textarea placeholder="Tell us about your dream trip..." rows="5" class="w-full bg-stone-800 border border-stone-700 rounded-2xl px-6 py-4 focus:outline-none focus:border-amber-500"></textarea>
+        <button type="button" onclick="alert('Thank you! Our team will contact you soon. ✨')" 
+                class="w-full bg-amber-600 hover:bg-amber-700 py-4 rounded-2xl font-semibold text-lg transition-colors">
+          Send Request
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-stone-900 text-stone-400 py-16">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10">
+      <div>
+        <div class="flex items-center gap-3 text-white mb-4">
+          <i class="fa-solid fa-mountain text-3xl text-amber-600"></i>
+          <h3 class="heading-font text-2xl font-bold">Himalaya Wanderlust</h3>
+        </div>
+        <p class="text-sm">Curating unforgettable journeys through Nepal since 2020.</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">Destinations</a></li>
+          <li><a href="#" class="hover:text-white">Trekking Packages</a></li>
+          <li><a href="#" class="hover:text-white">Travel Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Contact</h4>
+        <p class="text-sm">+977 980-1234567<br>hello@himalayawanderlust.com</p>
+      </div>
+      <div>
+        <h4 class="font-semibold text-white mb-4">Follow Us</h4>
+        <div class="flex gap-4 text-2xl">
+          <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+          <i class="fa-brands fa-facebook hover:text-white cursor-pointer"></i>
+          <i class="fa-brands fa-tripadvisor hover:text-white cursor-pointer"></i>
+        </div>
+      </div>
+    </div>
+    <div class="text-center text-xs mt-12 border-t border-stone-800 pt-8">
+      © 2026 Himalaya Wanderlust. All Rights Reserved.
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind script already loaded via CDN
+
+    const destinations = [
+      {name: "Kathmandu Valley", region: "hill", img: "https://source.unsplash.com/600x400/?kathmandu", desc: "Ancient temples and vibrant culture", season: "Year-round"},
+      {name: "Pokhara", region: "mountain", img: "https://source.unsplash.com/600x400/?pokhara", desc: "Lakes, mountains & adventure hub", season: "Oct-Mar"},
+      {name: "Everest Base Camp", region: "mountain", img: "https://source.unsplash.com/600x400/?everest", desc: "The ultimate Himalayan trek", season: "Mar-May, Sep-Nov"},
+      {name: "Annapurna Circuit", region: "mountain", img: "https://source.unsplash.com/600x400/?annapurna", desc: "Diverse landscapes & cultures", season: "Mar-May, Sep-Nov"},
+      {name: "Chitwan National Park", region: "terai", img: "https://source.unsplash.com/600x400/?jungle", desc: "Jungle safari & wildlife", season: "Oct-Mar"},
+      {name: "Lumbini", region: "terai", img: "https://source.unsplash.com/600x400/?lumbini", desc: "Birthplace of Lord Buddha", season: "Year-round"},
+      {name: "Mustang", region: "mountain", img: "https://source.unsplash.com/600x400/?mustang", desc: "The hidden kingdom", season: "May-Oct"},
+      {name: "Langtang Valley", region: "mountain", img: "https://source.unsplash.com/600x400/?langtang", desc: "Rhododendron forests & glaciers", season: "Mar-May, Sep-Nov"},
+      {name: "Rara Lake", region: "mountain", img: "https://source.unsplash.com/600x400/?lake", desc: "Nepal's most beautiful lake", season: "Mar-Jun, Sep-Nov"},
+      {name: "Ilam Tea Gardens", region: "hill", img: "https://source.unsplash.com/600x400/?tea-garden", desc: "Green hills & scenic beauty", season: "Year-round"}
+    ];
+
+    function renderDestinations(filteredDest) {
+      const container = document.getElementById('destinations-grid');
+      container.innerHTML = '';
+      
+      filteredDest.forEach(dest => {
+        const card = `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-sm card-hover border border-stone-100">
+            <img src="${dest.img}" alt="${dest.name}" class="w-full h-64 object-cover">
+            <div class="p-6">
+              <h3 class="font-semibold text-2xl mb-2">${dest.name}</h3>
+              <p class="text-stone-600 mb-4">${dest.desc}</p>
+              <div class="flex justify-between items-center text-sm">
+                <span class="text-emerald-600">Best: ${dest.season}</span>
+                <button onclick="alert('Learn more about ${dest.name} coming soon! ✨')" 
+                        class="text-amber-600 hover:text-amber-700 font-medium">Learn More →</button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.innerHTML += card;
+      });
+    }
+
+    function filterDestinations(region) {
+      document.querySelectorAll('button[onclick^="filterDestinations"]').forEach(btn => {
+        btn.classList.remove('active-filter', 'border-amber-600', 'text-amber-600');
+        if ((region === 'all' && btn.textContent === 'All') || 
+            (region === 'mountain' && btn.textContent === 'Mountain') || 
+            (region === 'hill' && btn.textContent === 'Hill') || 
+            (region === 'terai' && btn.textContent === 'Terai')) {
+          btn.classList.add('active-filter', 'border-amber-600', 'text-amber-600');
+        }
+      });
+
+      const filtered = region === 'all' ? destinations : destinations.filter(d => d.region === region);
+      renderDestinations(filtered);
+    }
+
+    // Dark mode toggle
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+    }
+
+    // Initialize
+    window.onload = () => {
+      renderDestinations(destinations);
+    };
+  </script>
+</body>
+</html>
